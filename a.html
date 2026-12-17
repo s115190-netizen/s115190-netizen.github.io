@@ -1,10 +1,528 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>hiiiiii</title>
-    </head>
-    <body>
-        <h1>moa12345</h1>
-    </body>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>渣男回收中心</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #15151d;
+  color: white;
+  text-align: center;
+}
+
+header {
+  background: #252530;
+  padding: 20px;
+  color: #ff5795;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 15px;
+}
+
+button {
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  background: #ff5795;
+  color: white;
+  margin: 5px;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #ff80ae;
+}
+
+.page {
+  display: none;
+  padding: 25px 15px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.active {
+  display: block;
+}
+
+h1 {
+  font-size: 45px;
+  color: #ff5795;
+}
+
+h2 {
+  color: #ffd84d;
+}
+
+p {
+  line-height: 1.8;
+}
+
+.big-button {
+  font-size: 26px;
+  padding: 25px 45px;
+  margin-top: 25px;
+}
+
+.card {
+  background: #292936;
+  padding: 22px;
+  margin: 15px auto;
+  border-radius: 18px;
+  max-width: 600px;
+}
+
+.bins {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.bin {
+  padding: 25px 12px;
+  border-radius: 18px;
+  min-height: 180px;
+}
+
+.bin span {
+  font-size: 45px;
+}
+
+.blue { background: #304d78; }
+.red { background: #803b49; }
+.purple { background: #62447e; }
+.green { background: #426b50; }
+
+.question {
+  background: #292936;
+  padding: 18px;
+  margin: 15px auto;
+  border-radius: 15px;
+  max-width: 600px;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  background: #414151;
+  margin: 8px 0;
+}
+
+.option.selected {
+  background: #e7b936;
+  color: black;
+}
+
+#gameArea {
+  background: linear-gradient(#8bc9ed 70%, #507c45 70%);
+  height: 280px;
+  max-width: 600px;
+  margin: 20px auto;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+#stickman {
+  position: absolute;
+  bottom: 55px;
+  left: 10%;
+  font-size: 55px;
+  transition: all 1s;
+}
+
+#car {
+  position: absolute;
+  bottom: 45px;
+  left: -100px;
+  font-size: 55px;
+  transition: left 1s;
+}
+
+#poop {
+  position: absolute;
+  bottom: 55px;
+  right: 10%;
+  font-size: 45px;
+}
+
+#hole {
+  position: absolute;
+  bottom: 35px;
+  right: 35%;
+  font-size: 55px;
+}
+
+footer {
+  color: #999;
+  padding: 25px;
+}
+
+@media(max-width:500px) {
+  .bins {
+    grid-template-columns: 1fr;
+  }
+  h1 {
+    font-size: 36px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>🗑️ 渣男回收中心</header>
+
+<nav>
+  <button onclick="showPage('home')">首頁</button>
+  <button onclick="showPage('quiz')">渣男測驗</button>
+  <button onclick="showPage('bins')">垃圾分類</button>
+  <button onclick="showPage('game')">懲罰遊戲</button>
+  <button onclick="showPage('result')">最終結果</button>
+</nav>
+
+<!-- 首頁 -->
+<section id="home" class="page active">
+  <h1>渣男回收中心</h1>
+  <h2>垃圾不落地，渣男不浪費！</h2>
+
+  <p>歡迎來到渣男回收中心！</p>
+  <p>準備好測試他的渣男指數了嗎？</p>
+
+  <button class="big-button"
+  onclick="showPage('quiz')">
+  🗑️ 開始懲罰！
+  </button>
+</section>
+
+<!-- 渣男測驗 -->
+<section id="quiz" class="page">
+  <h1>📊 渣男指數測驗</h1>
+  <p>請依照實際情況回答以下問題！</p>
+
+  <div id="questions"></div>
+
+  <button onclick="calculate()">
+  計算渣男指數
+  </button>
+
+  <p id="quizResult"></p>
+</section>
+
+<!-- 垃圾分類 -->
+<section id="bins" class="page">
+  <h1>🗑️ 渣男垃圾分類</h1>
+  <p>選擇最符合他的類型！</p>
+
+  <div class="bins">
+
+    <div class="bin blue">
+      <span>🐟</span>
+      <h2>養魚型</h2>
+      <p>到處曖昧、同時撩很多人</p>
+      <button onclick="chooseBin('養魚型')">
+      丟進垃圾桶
+      </button>
+    </div>
+
+    <div class="bin red">
+      <span>👻</span>
+      <h2>消失型</h2>
+      <p>已讀不回、突然搞失蹤</p>
+      <button onclick="chooseBin('消失型')">
+      丟進垃圾桶
+      </button>
+    </div>
+
+    <div class="bin purple">
+      <span>🤥</span>
+      <h2>說謊型</h2>
+      <p>謊話連篇、死不承認</p>
+      <button onclick="chooseBin('說謊型')">
+      丟進垃圾桶
+      </button>
+    </div>
+
+    <div class="bin green">
+      <span>💔</span>
+      <h2>劈腿型</h2>
+      <p>感情不忠、同時發展多段關係</p>
+      <button onclick="chooseBin('劈腿型')">
+      丟進垃圾桶
+      </button>
+    </div>
+
+  </div>
+
+  <h2 id="binResult">尚未分類</h2>
+</section>
+
+<!-- 懲罰遊戲 -->
+<section id="game" class="page">
+  <h1>🎮 火柴人懲罰遊戲</h1>
+  <p>看看火柴人今天有多倒楣！</p>
+
+  <div id="gameArea">
+    <div id="stickman">🚶</div>
+    <div id="car">🚗</div>
+    <div id="hole">🕳️</div>
+    <div id="poop">💩</div>
+  </div>
+
+  <h2 id="gameText">準備好接受命運了嗎？</h2>
+
+  <button onclick="startGame()">
+  開始懲罰！
+  </button>
+
+  <button onclick="resetGame()">
+  重新開始
+  </button>
+</section>
+
+<!-- 最終結果 -->
+<section id="result" class="page">
+  <h1>🏆 最終制裁結果</h1>
+
+  <div class="card">
+    <h2>渣男指數</h2>
+    <h1 id="finalScore">0 分</h1>
+
+    <h2 id="finalTitle">尚未測驗</h2>
+
+    <p>垃圾分類：</p>
+    <h2 id="finalBin">尚未分類</h2>
+
+    <p id="finalMessage">
+      完成測驗和分類後，就能看到結果！
+    </p>
+  </div>
+</section>
+
+<footer>
+  © 渣男回收中心｜僅供娛樂
+</footer>
+
+<script>
+
+// 頁面切換
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  document.getElementById(page).classList.add('active');
+
+  if(page === 'result') {
+    updateResult();
+  }
+}
+
+// 測驗題目
+const questions = [
+  {
+    title: "他會不會同時跟很多人曖昧？",
+    answers: ["完全不會", "偶爾會", "根本中央魚池"],
+    scores: [0, 10, 20]
+  },
+  {
+    title: "他會不會突然消失不回訊息？",
+    answers: ["不會", "偶爾", "經常消失"],
+    scores: [0, 10, 20]
+  },
+  {
+    title: "他有沒有說謊被抓包？",
+    answers: ["沒有", "有過一次", "已經很多次"],
+    scores: [0, 10, 20]
+  },
+  {
+    title: "他有沒有劈腿？",
+    answers: ["沒有", "有點可疑", "有明確證據"],
+    scores: [0, 15, 25]
+  },
+  {
+    title: "他是不是需要你的時候才找你？",
+    answers: ["不會", "偶爾", "根本工具人"],
+    scores: [0, 10, 15]
+  }
+];
+
+let answers = [];
+let score = 0;
+let binType = "尚未分類";
+
+// 顯示題目
+function renderQuestions() {
+  const box = document.getElementById("questions");
+
+  box.innerHTML = "";
+
+  questions.forEach((q, i) => {
+    let html = `
+      <div class="question">
+        <h3>${i+1}. ${q.title}</h3>
+    `;
+
+    q.answers.forEach((answer, j) => {
+      html += `
+        <button class="option ${
+          answers[i] === j ? "selected" : ""
+        }"
+        onclick="selectAnswer(${i},${j})">
+        ${answer}
+        </button>
+      `;
+    });
+
+    html += "</div>";
+    box.innerHTML += html;
+  });
+}
+
+function selectAnswer(q, a) {
+  answers[q] = a;
+  renderQuestions();
+}
+
+function calculate() {
+  if(answers.length !== questions.length ||
+     answers.some(a => a === undefined)) {
+    document.getElementById("quizResult").innerText =
+      "還有題目沒有回答喔！";
+    return;
+  }
+
+  score = 0;
+
+  questions.forEach((q, i) => {
+    score += q.scores[answers[i]];
+  });
+
+  document.getElementById("quizResult").innerText =
+    "測驗完成！你的渣男指數是 " + score + " 分！";
+}
+
+// 垃圾分類
+function chooseBin(type) {
+  binType = type;
+
+  document.getElementById("binResult").innerText =
+    "分類成功！他是：" + type + "渣男！";
+}
+
+// 最終結果
+function updateResult() {
+  document.getElementById("finalScore").innerText =
+    score + " 分";
+
+  document.getElementById("finalBin").innerText =
+    binType;
+
+  let title = "";
+  let message = "";
+
+  if(score <= 20) {
+    title = "普通垃圾 🧻";
+    message = "目前指數不高，記得好好溝通。";
+  }
+  else if(score <= 45) {
+    title = "需要留意的垃圾 🗑️";
+    message = "請注意自己的感受與界線！";
+  }
+  else if(score <= 70) {
+    title = "不可回收垃圾 ♻️";
+    message = "記得把自己的感受放在第一位！";
+  }
+  else {
+    title = "核級渣男 ☢️";
+    message = "警報！請保護好自己的界線！";
+  }
+
+  document.getElementById("finalTitle").innerText =
+    title;
+
+  document.getElementById("finalMessage").innerText =
+    message;
+}
+
+// 火柴人遊戲
+let gameTimer = [];
+
+function startGame() {
+  resetGame();
+
+  const stick = document.getElementById("stickman");
+  const car = document.getElementById("car");
+  const text = document.getElementById("gameText");
+
+  text.innerText = "第一關：悠哉散步中……";
+
+  gameTimer.push(setTimeout(() => {
+    car.style.left = "35%";
+    stick.innerText = "🤸";
+    stick.style.left = "40%";
+    stick.style.transform = "rotate(25deg)";
+    text.innerText = "第二關：玩具車呼嘯而過！";
+  }, 1000));
+
+  gameTimer.push(setTimeout(() => {
+    car.style.left = "110%";
+    stick.innerText = "🕴️";
+    stick.style.left = "65%";
+    stick.style.transform = "translateY(30px)";
+    text.innerText = "第三關：掉進軟墊陷阱洞！";
+  }, 2500));
+
+  gameTimer.push(setTimeout(() => {
+    stick.innerText = "🚶";
+    stick.style.left = "80%";
+    stick.style.transform = "none";
+    text.innerText = "第四關：踩到超大狗屎！💩";
+  }, 4000));
+
+  gameTimer.push(setTimeout(() => {
+    stick.innerText = "🤢";
+    stick.style.transform = "rotate(-20deg)";
+    text.innerText = "闖關成功！獲得臭臭倒楣王稱號！";
+  }, 5500));
+}
+
+function resetGame() {
+  gameTimer.forEach(clearTimeout);
+  gameTimer = [];
+
+  document.getElementById("stickman").innerText = "🚶";
+  document.getElementById("stickman").style.left = "10%";
+  document.getElementById("stickman").style.transform = "none";
+
+  document.getElementById("car").style.left = "-100px";
+
+  document.getElementById("gameText").innerText =
+    "準備好接受命運了嗎？";
+}
+
+renderQuestions();
+
+</script>
+</body>
 </html>
+
+
