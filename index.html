@@ -3,12 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>渣男回收中心</title>
+<title>渣男回收中心 ♻️</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -43,11 +41,17 @@ button {
   background: #ff5795;
   color: white;
   margin: 5px;
+  transition: .2s;
 }
 
 button:hover {
-  transform: scale(1.05);
+  transform: scale(1.04);
   background: #ff80ae;
+}
+
+button:focus-visible {
+  outline: 3px solid #ffd84d;
+  outline-offset: 3px;
 }
 
 .page {
@@ -57,26 +61,20 @@ button:hover {
   margin: auto;
 }
 
-.active {
-  display: block;
-}
+.active { display: block; }
 
 h1 {
-  font-size: 45px;
+  font-size: 38px;
   color: #ff5795;
 }
 
-h2 {
-  color: #ffd84d;
-}
+h2 { color: #ffd84d; }
 
-p {
-  line-height: 1.8;
-}
+p { line-height: 1.8; }
 
 .big-button {
-  font-size: 26px;
-  padding: 25px 45px;
+  font-size: 24px;
+  padding: 22px 40px;
   margin-top: 25px;
 }
 
@@ -102,9 +100,7 @@ p {
   min-height: 180px;
 }
 
-.bin span {
-  font-size: 45px;
-}
+.bin span { font-size: 45px; }
 
 .blue { background: #304d78; }
 .red { background: #803b49; }
@@ -113,7 +109,7 @@ p {
 
 .question {
   background: #292936;
-  padding: 18px;
+  padding: 20px;
   margin: 15px auto;
   border-radius: 15px;
   max-width: 600px;
@@ -130,6 +126,30 @@ p {
   background: #e7b936;
   color: black;
 }
+
+.progress {
+  background: #414151;
+  height: 13px;
+  border-radius: 20px;
+  max-width: 600px;
+  margin: 15px auto;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: #ff5795;
+  height: 100%;
+  width: 0%;
+  transition: .3s;
+}
+
+.score {
+  font-size: 65px;
+  color: #ff5795;
+  font-weight: bold;
+}
+
+.type-icon { font-size: 65px; }
 
 #gameArea {
   background: linear-gradient(#8bc9ed 70%, #507c45 70%);
@@ -177,12 +197,9 @@ footer {
 }
 
 @media(max-width:500px) {
-  .bins {
-    grid-template-columns: 1fr;
-  }
-  h1 {
-    font-size: 36px;
-  }
+  .bins { grid-template-columns: 1fr; }
+  h1 { font-size: 32px; }
+  .big-button { font-size: 20px; }
 }
 </style>
 </head>
@@ -207,24 +224,28 @@ footer {
   <p>歡迎來到渣男回收中心！</p>
   <p>準備好測試他的渣男指數了嗎？</p>
 
-  <button class="big-button"
-  onclick="showPage('quiz')">
-  🗑️ 開始懲罰！
+  <button class="big-button" onclick="showPage('quiz')">
+    🗑️ 開始懲罰！
   </button>
 </section>
 
 <!-- 渣男測驗 -->
 <section id="quiz" class="page">
   <h1>📊 渣男指數測驗</h1>
-  <p>請依照實際情況回答以下問題！</p>
+  <p>請依照實際情況回答以下 10 道問題！</p>
+
+  <div id="progressText">已完成 0 / 10 題</div>
+
+  <div class="progress">
+    <div id="progressBar" class="progress-bar"></div>
+  </div>
 
   <div id="questions"></div>
 
-  <button onclick="calculate()">
-  計算渣男指數
-  </button>
+  <button onclick="calculate()">計算渣男指數</button>
+  <button onclick="resetQuiz()">重新測驗</button>
 
-  <p id="quizResult"></p>
+  <h2 id="quizResult"></h2>
 </section>
 
 <!-- 垃圾分類 -->
@@ -238,36 +259,28 @@ footer {
       <span>🐟</span>
       <h2>養魚型</h2>
       <p>到處曖昧、同時撩很多人</p>
-      <button onclick="chooseBin('養魚型')">
-      丟進垃圾桶
-      </button>
+      <button onclick="chooseBin('養魚型')">丟進垃圾桶</button>
     </div>
 
     <div class="bin red">
       <span>👻</span>
       <h2>消失型</h2>
       <p>已讀不回、突然搞失蹤</p>
-      <button onclick="chooseBin('消失型')">
-      丟進垃圾桶
-      </button>
+      <button onclick="chooseBin('消失型')">丟進垃圾桶</button>
     </div>
 
     <div class="bin purple">
       <span>🤥</span>
       <h2>說謊型</h2>
       <p>謊話連篇、死不承認</p>
-      <button onclick="chooseBin('說謊型')">
-      丟進垃圾桶
-      </button>
+      <button onclick="chooseBin('說謊型')">丟進垃圾桶</button>
     </div>
 
     <div class="bin green">
       <span>💔</span>
       <h2>劈腿型</h2>
       <p>感情不忠、同時發展多段關係</p>
-      <button onclick="chooseBin('劈腿型')">
-      丟進垃圾桶
-      </button>
+      <button onclick="chooseBin('劈腿型')">丟進垃圾桶</button>
     </div>
 
   </div>
@@ -289,13 +302,8 @@ footer {
 
   <h2 id="gameText">準備好接受命運了嗎？</h2>
 
-  <button onclick="startGame()">
-  開始懲罰！
-  </button>
-
-  <button onclick="resetGame()">
-  重新開始
-  </button>
+  <button onclick="startGame()">開始懲罰！</button>
+  <button onclick="resetGame()">重新開始</button>
 </section>
 
 <!-- 最終結果 -->
@@ -304,9 +312,17 @@ footer {
 
   <div class="card">
     <h2>渣男指數</h2>
-    <h1 id="finalScore">0 分</h1>
+    <div class="score" id="finalScore">0</div>
 
     <h2 id="finalTitle">尚未測驗</h2>
+
+    <div class="type-icon" id="typeIcon">❓</div>
+
+    <h2 id="typeTitle">尚未鑑定</h2>
+
+    <p id="typeDescription">完成測驗即可查看類型。</p>
+
+    <hr>
 
     <p>垃圾分類：</p>
     <h2 id="finalBin">尚未分類</h2>
@@ -314,6 +330,9 @@ footer {
     <p id="finalMessage">
       完成測驗和分類後，就能看到結果！
     </p>
+
+    <button onclick="showPage('quiz')">再次測驗</button>
+    <button onclick="showPage('bins')">重新分類</button>
   </div>
 </section>
 
@@ -331,48 +350,81 @@ function showPage(page) {
 
   document.getElementById(page).classList.add('active');
 
-  if(page === 'result') {
-    updateResult();
-  }
+  if(page === 'result') updateResult();
 }
 
-// 測驗題目
+// 十道測驗題
 const questions = [
   {
     title: "他會不會同時跟很多人曖昧？",
-    answers: ["完全不會", "偶爾會", "根本中央魚池"],
-    scores: [0, 10, 20]
+    type: "養魚型",
+    answers: ["完全不會", "偶爾有點曖昧", "根本中央魚池"],
+    scores: [0, 5, 10]
   },
   {
     title: "他會不會突然消失不回訊息？",
-    answers: ["不會", "偶爾", "經常消失"],
-    scores: [0, 10, 20]
+    type: "消失型",
+    answers: ["不會", "偶爾會", "經常人間蒸發"],
+    scores: [0, 5, 10]
   },
   {
     title: "他有沒有說謊被抓包？",
+    type: "說謊型",
     answers: ["沒有", "有過一次", "已經很多次"],
-    scores: [0, 10, 20]
+    scores: [0, 5, 10]
   },
   {
-    title: "他有沒有劈腿？",
-    answers: ["沒有", "有點可疑", "有明確證據"],
-    scores: [0, 15, 25]
+    title: "他有沒有在交往期間跟別人發展感情？",
+    type: "劈腿型",
+    answers: ["沒有", "有可疑情況", "有明確證據"],
+    scores: [0, 5, 10]
   },
   {
     title: "他是不是需要你的時候才找你？",
-    answers: ["不會", "偶爾", "根本工具人"],
-    scores: [0, 10, 15]
+    type: "消失型",
+    answers: ["不會", "偶爾", "根本把我當工具人"],
+    scores: [0, 5, 10]
+  },
+  {
+    title: "他會不會對別人說自己單身？",
+    type: "養魚型",
+    answers: ["不會", "不太確定", "明明交往卻說單身"],
+    scores: [0, 5, 10]
+  },
+  {
+    title: "他犯錯時會不會反過來怪你？",
+    type: "說謊型",
+    answers: ["會好好溝通", "偶爾推卸責任", "永遠都是我的錯"],
+    scores: [0, 5, 10]
+  },
+  {
+    title: "他會不會一直承諾卻從來不實現？",
+    type: "說謊型",
+    answers: ["說到做到", "偶爾跳票", "根本畫大餅大師"],
+    scores: [0, 5, 10]
+  },
+  {
+    title: "他會不會在重要時刻故意不理你？",
+    type: "消失型",
+    answers: ["不會", "偶爾", "每次都找不到人"],
+    scores: [0, 5, 10]
+  },
+  {
+    title: "他是否曾經背著你發展其他感情？",
+    type: "劈腿型",
+    answers: ["沒有", "有些令人懷疑", "有明確證據"],
+    scores: [0, 5, 10]
   }
 ];
 
-let answers = [];
+let answers = Array(questions.length).fill(undefined);
 let score = 0;
 let binType = "尚未分類";
+let quizCompleted = false;
 
 // 顯示題目
 function renderQuestions() {
   const box = document.getElementById("questions");
-
   box.innerHTML = "";
 
   questions.forEach((q, i) => {
@@ -395,18 +447,29 @@ function renderQuestions() {
     html += "</div>";
     box.innerHTML += html;
   });
+
+  const completed = answers.filter(a => a !== undefined).length;
+
+  document.getElementById("progressText").innerText =
+    `已完成 ${completed} / 10 題`;
+
+  document.getElementById("progressBar").style.width =
+    completed * 10 + "%";
 }
 
+// 選擇答案
 function selectAnswer(q, a) {
   answers[q] = a;
+  quizCompleted = false;
   renderQuestions();
+  document.getElementById("quizResult").innerText = "";
 }
 
+// 計算分數
 function calculate() {
-  if(answers.length !== questions.length ||
-     answers.some(a => a === undefined)) {
+  if(answers.some(a => a === undefined)) {
     document.getElementById("quizResult").innerText =
-      "還有題目沒有回答喔！";
+      "⚠️ 還有題目沒有回答喔！";
     return;
   }
 
@@ -416,8 +479,23 @@ function calculate() {
     score += q.scores[answers[i]];
   });
 
+  quizCompleted = true;
+
   document.getElementById("quizResult").innerText =
-    "測驗完成！你的渣男指數是 " + score + " 分！";
+    `🎉 測驗完成！你的渣男指數是 ${score} 分！`;
+
+  showPage('result');
+}
+
+// 重新測驗
+function resetQuiz() {
+  answers = Array(questions.length).fill(undefined);
+  score = 0;
+  quizCompleted = false;
+
+  document.getElementById("quizResult").innerText = "";
+
+  renderQuestions();
 }
 
 // 垃圾分類
@@ -425,42 +503,106 @@ function chooseBin(type) {
   binType = type;
 
   document.getElementById("binResult").innerText =
-    "分類成功！他是：" + type + "渣男！";
+    "分類成功！他是：" + type + "！";
+
+  updateResult();
+}
+
+// 自動分析類型
+function analyzeType() {
+  if(!quizCompleted) {
+    return {
+      name: "尚未鑑定",
+      icon: "❓",
+      description: "請先完成十道測驗題目。"
+    };
+  }
+
+  const counts = {
+    "養魚型": 0,
+    "消失型": 0,
+    "說謊型": 0,
+    "劈腿型": 0
+  };
+
+  questions.forEach((q, i) => {
+    counts[q.type] += q.scores[answers[i]];
+  });
+
+  const types = Object.keys(counts);
+  const max = Math.max(...types.map(t => counts[t]));
+
+  if(max === 0) {
+    return {
+      name: "正常交往型",
+      icon: "🌱",
+      description: "目前沒有明顯的問題訊號，繼續保持健康溝通！"
+    };
+  }
+
+  const type = types.find(t => counts[t] === max);
+
+  const descriptions = {
+    "養魚型": "曖昧訊號較多！記得確認彼此的關係和界線。",
+    "消失型": "溝通穩定度較低！健康的關係需要互相尊重。",
+    "說謊型": "誠信方面需要留意！信任需要靠行動建立。",
+    "劈腿型": "感情忠誠度方面出現警訊！請重視自己的感受。"
+  };
+
+  const icons = {
+    "養魚型": "🐟",
+    "消失型": "👻",
+    "說謊型": "🤥",
+    "劈腿型": "💔"
+  };
+
+  return {
+    name: type,
+    icon: icons[type],
+    description: descriptions[type]
+  };
 }
 
 // 最終結果
 function updateResult() {
   document.getElementById("finalScore").innerText =
-    score + " 分";
-
-  document.getElementById("finalBin").innerText =
-    binType;
+    quizCompleted ? score : "尚未完成";
 
   let title = "";
   let message = "";
 
-  if(score <= 20) {
+  if(!quizCompleted) {
+    title = "尚未測驗";
+    message = "先完成十道測驗題目，再來查看結果吧！";
+  }
+  else if(score <= 20) {
     title = "普通垃圾 🧻";
-    message = "目前指數不高，記得好好溝通。";
+    message = "目前指數不高，記得保持良好的溝通。";
   }
   else if(score <= 45) {
     title = "需要留意的垃圾 🗑️";
-    message = "請注意自己的感受與界線！";
+    message = "有些地方需要注意，別忽略自己的感受。";
   }
   else if(score <= 70) {
     title = "不可回收垃圾 ♻️";
-    message = "記得把自己的感受放在第一位！";
+    message = "請重視自己的界線，不要委屈自己。";
   }
   else {
-    title = "核級渣男 ☢️";
-    message = "警報！請保護好自己的界線！";
+    title = "核級警報 ☢️";
+    message = "出現多項警訊！請認真看待這段關係。";
   }
 
-  document.getElementById("finalTitle").innerText =
-    title;
+  document.getElementById("finalTitle").innerText = title;
+  document.getElementById("finalMessage").innerText = message;
 
-  document.getElementById("finalMessage").innerText =
-    message;
+  document.getElementById("finalBin").innerText = binType;
+
+  const type = analyzeType();
+
+  document.getElementById("typeIcon").innerText = type.icon;
+  document.getElementById("typeTitle").innerText = type.name;
+  document.getElementById("typeDescription").innerText =
+    type.description;
 }
 
 // 火柴人遊戲
@@ -524,5 +666,7 @@ renderQuestions();
 </script>
 </body>
 </html>
+
+
 
 
